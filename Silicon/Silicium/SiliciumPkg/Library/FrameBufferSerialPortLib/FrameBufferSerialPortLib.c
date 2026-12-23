@@ -124,9 +124,11 @@ AdvanceNewLine (
     return;
   }
 
-  // Wrap to the Top, keeping the previous Screen visible
+  // The Page is full: leave it on Screen until there is something to write
+  // on the next one
   if (CurrentPosition->YPos >= MaxPosition.YPos) {
-    CurrentPosition->YPos = 0;
+    CurrentPosition->YPos = MaxPosition.YPos;
+    return;
   }
 
   // Clear the Line about to be written and the next one, a blank Separator
@@ -222,6 +224,14 @@ WriteFrameBuffer (
   // Skip leading Spaces
   if (CurrentPosition->XPos == 0 && Character == ' ') {
     return;
+  }
+
+  // Start the next Page on an empty Screen, so the lowest Line is always the
+  // newest one. With the previous Page left in place, its last Line stays at
+  // the Bottom and looks like the Point where the Log stopped.
+  if (CurrentPosition->YPos >= MaxPosition.YPos) {
+    ZeroMem ((VOID *)mFbGeometry.Base, (UINTN)FB_PITCH * FB_HEIGHT);
+    CurrentPosition->YPos = 0;
   }
 
   // Translate ACSII Character

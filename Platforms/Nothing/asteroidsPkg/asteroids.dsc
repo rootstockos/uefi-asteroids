@@ -31,6 +31,10 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = asteroidsPkg/asteroids.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
+  #
+  # 1: the 12 GB phone, whose high DRAM bank ends 4 GiB later (Library/MemoryMapLib). `unixnu --variant 12gb-256gb` sets it.
+  #
+  HIGH_DRAM_12GB                 = 0
 
 !include VolcanoPkg/VolcanoPkg.dsc.inc
 
@@ -105,3 +109,8 @@
 [LibraryClasses]
   UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+
+!if $(HIGH_DRAM_12GB) == 1
+[BuildOptions]
+  *_*_*_CC_FLAGS = -DHIGH_DRAM_12GB
+!endif
