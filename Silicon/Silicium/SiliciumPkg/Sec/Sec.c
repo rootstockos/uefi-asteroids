@@ -21,6 +21,9 @@
 // First argument (x0) of the previous stage, saved by ModuleEntryPoint.S
 extern UINT64  gSecEntryArg0;
 
+// Left by PlatformInitialize for the platform's DXE drivers, 0 = nothing
+extern UINT64  gSecPlatformReport;
+
 // The library constructors ProcessLibraryConstructorList () runs for this module, in its generated order, called one by one so the screen
 // shows which one a stall is in (an entry here that the generated list lacks fails to link, which is the check).
 // Helper.S: clean and invalidate every data cache level by set/way (see there).
@@ -175,6 +178,12 @@ SecMain (VOID)
     UINT64  EntryArg = gSecEntryArg0;
 
     BuildGuidDataHob (&gSiliciumEntryArgHobGuid, &EntryArg, sizeof (EntryArg));
+  }
+
+  if (gSecPlatformReport != 0) {
+    UINT64  Report = gSecPlatformReport;
+
+    BuildGuidDataHob (&gSiliciumPlatformReportHobGuid, &Report, sizeof (Report));
   }
 
   CheckHobList ();

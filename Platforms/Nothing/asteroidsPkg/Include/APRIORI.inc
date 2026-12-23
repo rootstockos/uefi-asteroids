@@ -12,6 +12,9 @@ APRIORI DXE {
   INF ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf
   INF EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf
   INF ArmPkg/Drivers/TimerDxe/TimerDxe.inf
+!if $(BOOT_GUARD) == 1
+  INF asteroidsPkg/Drivers/BootGuardDxe/BootGuardDxe.inf
+!endif
 
   INF Binaries/asteroids/QcomPkg/Drivers/SmemDxe/SmemDxe.inf
   INF Binaries/asteroids/QcomPkg/Drivers/DALSYSDxe/DALSYSDxe.inf

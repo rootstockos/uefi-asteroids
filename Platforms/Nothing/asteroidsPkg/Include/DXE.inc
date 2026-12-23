@@ -23,6 +23,9 @@
   INF MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf
   INF ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf
   INF ArmPkg/Drivers/TimerDxe/TimerDxe.inf
+!if $(BOOT_GUARD) == 1
+  INF asteroidsPkg/Drivers/BootGuardDxe/BootGuardDxe.inf
+!endif
 
   INF Binaries/asteroids/QcomPkg/Drivers/ChipInfoDxe/ChipInfoDxe.inf
   INF Binaries/asteroids/QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf

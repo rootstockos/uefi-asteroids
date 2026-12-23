@@ -23,6 +23,9 @@
 #include <Guid/GlobalVariable.h>
 
 #include "ShengSpmiKeys.h"
+#ifdef BOOT_GUARD
+#include "../../Include/BootGuard.h"
+#endif
 
 #define POLL_MS         20
 #define REPEAT_DELAY    25     // polls (500 ms) before a held volume key repeats
@@ -148,6 +151,15 @@ Poll (
 
   mFailures = 0;
   Out       = sk_step (&mFilter, Pressed, REPEAT_DELAY, REPEAT_PERIOD);
+ #ifdef BOOT_GUARD
+  //
+  // Somebody is at the device: the menu waits for them as long as it takes, and nothing may restart under mass storage.
+  //
+  if (Out != 0) {
+    GuardOff ();
+  }
+
+ #endif
   if (Out & SK_KEY_VOLUP) {
     Push (SCAN_UP, 0);
   }

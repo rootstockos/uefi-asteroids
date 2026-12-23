@@ -35,6 +35,10 @@
   # 1: the 12 GB phone, whose high DRAM bank ends 4 GiB later (Library/MemoryMapLib). `unixnu --variant 12gb-256gb` sets it.
   #
   HIGH_DRAM_12GB                 = 0
+  # 1: a loader that stops restarts into the bootloader (Include/BootGuard.h). Only with a kernel that takes the watchdog over, and every
+  # restart and power-on ends in the bootloader until something else writes the restart cell. UNIXNU_FIRMWARE_DEFINES=BOOT_GUARD=1 sets it.
+  #
+  BOOT_GUARD                     = 0
 
 !include VolcanoPkg/VolcanoPkg.dsc.inc
 
@@ -99,7 +103,15 @@
   #
   # Keys over SPMI (power = Enter, volume up/down = Up/Down) without the vendor PMIC stack; see its README.md.
   #
+!if $(BOOT_GUARD) == 1
+  asteroidsPkg/Drivers/BootGuardDxe/BootGuardDxe.inf
+  asteroidsPkg/Drivers/ShengKeyInputDxe/ShengKeyInputDxe.inf {
+    <BuildOptions>
+      *_*_*_CC_FLAGS = -DBOOT_GUARD
+  }
+!else
   asteroidsPkg/Drivers/ShengKeyInputDxe/ShengKeyInputDxe.inf
+!endif
 
   #
   # DRAM and the boot image ramdisk from the bootloader's device tree (x0, kept by SEC); see its README.md.
@@ -109,6 +121,9 @@
 [LibraryClasses]
   UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+!if $(BOOT_GUARD) == 1
+  PlatformSecLib|asteroidsPkg/Library/BootGuardSecLib/BootGuardSecLib.inf
+!endif
 
 !if $(HIGH_DRAM_12GB) == 1
 [BuildOptions]

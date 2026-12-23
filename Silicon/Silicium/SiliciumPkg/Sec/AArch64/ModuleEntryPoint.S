@@ -83,3 +83,8 @@ ASM_PFX (MainEntryPoint):
   .global ASM_PFX (gSecEntryArg0)
 ASM_PFX (gSecEntryArg0):
   .quad 0
+
+  // What PlatformInitialize leaves for the platform's DXE drivers: there is no HOB list yet when it runs
+  .global ASM_PFX (gSecPlatformReport)
+ASM_PFX (gSecPlatformReport):
+  .quad 0

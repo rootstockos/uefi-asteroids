@@ -1,0 +1,27 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = BootGuardDxe
+  FILE_GUID                      = 8E4D7A36-20C5-4B9F-8F1A-6D53C0E9B742
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = BootGuardDxeEntry
+
+[Sources]
+  BootGuardDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  HobLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Guids]
+  gEfiEventExitBootServicesGuid                 ## CONSUMES
+  gSiliciumPlatformReportHobGuid                ## CONSUMES
+
+[Depex]
+  TRUE
